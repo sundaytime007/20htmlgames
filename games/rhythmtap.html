@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>节奏点击 - 游戏中心</title>
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/games.css">
+    <style>
+        .rhythm-canvas {
+            position: relative;
+            width: 400px;
+            height: 600px;
+            margin: 0 auto;
+            background: linear-gradient(to bottom, #000428, #004e92);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .hit-circle {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 3px solid #fff;
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: transform 0.1s ease;
+        }
+        .hit-circle:active {
+            transform: scale(0.9);
+        }
+        .hit-line {
+            position: absolute;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 4px;
+            background: #ffd700;
+            box-shadow: 0 0 10px #ffd700;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="../index.html" class="navbar-brand">← 返回首页</a>
+        <ul class="navbar-nav">
+            <li><a href="#" id="startBtn">▶️ 开始</a></li>
+            <li><a href="#" id="restartBtn">🔄 重新开始</a></li>
+        </ul>
+    </nav>
+
+    <div class="game-container">
+        <div class="game-header">
+            <h1 class="game-title">🎵 节奏点击</h1>
+            <div class="game-info">
+                <div class="info-item">
+                    <div class="info-label">分数</div>
+                    <div class="info-value" id="score">0</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">连击</div>
+                    <div class="info-value" id="combo">0</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">最高分</div>
+                    <div class="info-value" id="highScore">0</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-canvas-container">
+            <div class="rhythm-canvas" id="rhythmCanvas">
+                <div class="hit-line"></div>
+            </div>
+        </div>
+
+        <div class="game-instructions">
+            <div class="instructions-title">游戏说明</div>
+            <ul class="instructions-list">
+                <li>圆圈落下时，在到达底部黄线时点击</li>
+                <li>完美时机点击获得更高分数</li>
+                <li>连击可以倍数加分</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="../js/common.js"></script>
+    <script src="../js/audio-manager.js"></script>
+    <script src="../js/leaderboard.js"></script>
+    <script src="../js/games/rhythmtap.js"></script>
+</body>
+</html>
+

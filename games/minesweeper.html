@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>扫雷 - 游戏中心</title>
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/games.css">
+    <style>
+        .minesweeper-grid {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            gap: 2px;
+            max-width: 400px;
+            margin: 0 auto;
+            background: #ccc;
+            padding: 2px;
+        }
+        .cell {
+            aspect-ratio: 1;
+            background: #ddd;
+            border: 2px outset #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            cursor: pointer;
+            user-select: none;
+        }
+        .cell.revealed {
+            background: #bbb;
+            border: 1px solid #999;
+        }
+        .cell.flagged {
+            background: #ff6b6b;
+        }
+        .cell.mine {
+            background: #f00;
+        }
+        .cell[data-count="1"] { color: #00f; }
+        .cell[data-count="2"] { color: #0a0; }
+        .cell[data-count="3"] { color: #f00; }
+        .cell[data-count="4"] { color: #008; }
+        .cell[data-count="5"] { color: #800; }
+        .cell[data-count="6"] { color: #088; }
+        .cell[data-count="7"] { color: #000; }
+        .cell[data-count="8"] { color: #888; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="../index.html" class="navbar-brand">← 返回首页</a>
+        <ul class="navbar-nav">
+            <li><a href="#" id="restartBtn">🔄 重新开始</a></li>
+        </ul>
+    </nav>
+
+    <div class="game-container">
+        <div class="game-header">
+            <h1 class="game-title">💣 扫雷</h1>
+            <div class="game-info">
+                <div class="info-item">
+                    <div class="info-label">地雷</div>
+                    <div class="info-value" id="mines">10</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">时间</div>
+                    <div class="info-value" id="timer">0</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">最高分</div>
+                    <div class="info-value" id="highScore">0</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-canvas-container">
+            <div class="minesweeper-grid" id="grid"></div>
+        </div>
+
+        <div class="game-instructions">
+            <div class="instructions-title">游戏说明</div>
+            <ul class="instructions-list">
+                <li>左键点击翻开格子</li>
+                <li>右键标记可疑地雷</li>
+                <li>数字表示周围地雷数量</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="../js/common.js"></script>
+    <script src="../js/audio-manager.js"></script>
+    <script src="../js/leaderboard.js"></script>
+    <script src="../js/games/minesweeper.js"></script>
+</body>
+</html>
+

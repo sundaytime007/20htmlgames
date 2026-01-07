@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>倒水谜题 - 游戏中心</title>
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/games.css">
+    <style>
+        .tubes-container {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+        .tube {
+            width: 60px;
+            height: 200px;
+            border: 3px solid #333;
+            border-radius: 0 0 20px 20px;
+            background: #fff;
+            display: flex;
+            flex-direction: column-reverse;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .tube.selected {
+            border-color: #4a90e2;
+            box-shadow: 0 0 10px rgba(74, 144, 226, 0.5);
+        }
+        .liquid-layer {
+            height: 50px;
+            border-radius: 0 0 15px 15px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="../index.html" class="navbar-brand">← 返回首页</a>
+        <ul class="navbar-nav">
+            <li><a href="#" id="restartBtn">🔄 重新开始</a></li>
+        </ul>
+    </nav>
+
+    <div class="game-container">
+        <div class="game-header">
+            <h1 class="game-title">🧪 倒水谜题</h1>
+            <div class="game-info">
+                <div class="info-item">
+                    <div class="info-label">操作次数</div>
+                    <div class="info-value" id="moves">0</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">最高分</div>
+                    <div class="info-value" id="highScore">0</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-canvas-container">
+            <div class="tubes-container" id="tubesContainer"></div>
+        </div>
+
+        <div class="game-instructions">
+            <div class="instructions-title">游戏说明</div>
+            <ul class="instructions-list">
+                <li>点击试管选择，再点击另一个试管倒入</li>
+                <li>相同颜色的液体可以倒入同一试管</li>
+                <li>将同色液体倒入同一试管完成游戏</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="../js/common.js"></script>
+    <script src="../js/audio-manager.js"></script>
+    <script src="../js/leaderboard.js"></script>
+    <script src="../js/games/watersort.js"></script>
+</body>
+</html>
+

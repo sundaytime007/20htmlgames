@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>拼图游戏 - 游戏中心</title>
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/games.css">
+    <style>
+        .puzzle-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2px;
+            max-width: 400px;
+            margin: 0 auto;
+            background: #000;
+            padding: 2px;
+        }
+        .puzzle-piece {
+            aspect-ratio: 1;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.2s ease;
+        }
+        .puzzle-piece.empty {
+            background: #333;
+        }
+        .puzzle-piece:not(.empty):hover {
+            background: #ddd;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="../index.html" class="navbar-brand">← 返回首页</a>
+        <ul class="navbar-nav">
+            <li><a href="#" id="restartBtn">🔄 重新开始</a></li>
+        </ul>
+    </nav>
+
+    <div class="game-container">
+        <div class="game-header">
+            <h1 class="game-title">🧩 拼图游戏</h1>
+            <div class="game-info">
+                <div class="info-item">
+                    <div class="info-label">移动次数</div>
+                    <div class="info-value" id="moves">0</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">时间</div>
+                    <div class="info-value" id="timer">0</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">最高分</div>
+                    <div class="info-value" id="highScore">0</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-canvas-container">
+            <div class="puzzle-grid" id="puzzleGrid"></div>
+        </div>
+
+        <div class="game-instructions">
+            <div class="instructions-title">游戏说明</div>
+            <ul class="instructions-list">
+                <li>点击空格周围的数字方块移动</li>
+                <li>按顺序排列数字1-15完成拼图</li>
+                <li>移动次数越少，时间越短，分数越高</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="../js/common.js"></script>
+    <script src="../js/audio-manager.js"></script>
+    <script src="../js/leaderboard.js"></script>
+    <script src="../js/games/slidingpuzzle.js"></script>
+</body>
+</html>
+

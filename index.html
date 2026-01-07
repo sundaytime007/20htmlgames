@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>20个HTML5小游戏集合</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/homepage.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="#" class="navbar-brand">🎮 游戏中心</a>
+        <ul class="navbar-nav">
+            <li><a href="#" id="leaderboardBtn">📊 排行榜</a></li>
+            <li><a href="#" id="settingsBtn">⚙️ 设置</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="hero-section">
+            <h1 class="hero-title">20个经典小游戏</h1>
+            <p class="hero-subtitle">精选HTML5小游戏集合，随时随地享受游戏乐趣</p>
+        </div>
+
+        <div class="controls-section">
+            <button class="control-btn" id="soundToggle">
+                <span id="soundIcon">🔊</span>
+                <span id="soundText">音效: 开</span>
+            </button>
+            <button class="control-btn" id="musicToggle">
+                <span id="musicIcon">🎵</span>
+                <span id="musicText">音乐: 开</span>
+            </button>
+        </div>
+
+        <div class="stats-section">
+            <div class="stat-card">
+                <div class="stat-value" id="totalGames">20</div>
+                <div class="stat-label">游戏总数</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="totalScore">0</div>
+                <div class="stat-label">总最高分</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="playedGames">0</div>
+                <div class="stat-label">已玩游戏</div>
+            </div>
+        </div>
+
+        <div class="games-grid grid grid-4" id="gamesGrid">
+            <!-- 游戏卡片将通过JavaScript动态生成 -->
+        </div>
+    </div>
+
+    <!-- 排行榜模态框 -->
+    <div class="modal" id="leaderboardModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">📊 排行榜</h2>
+                <button class="modal-close" id="closeLeaderboard">&times;</button>
+            </div>
+            <div id="leaderboardContent">
+                <!-- 排行榜内容 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 设置模态框 -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">⚙️ 设置</h2>
+                <button class="modal-close" id="closeSettings">&times;</button>
+            </div>
+            <div id="settingsContent">
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="display: block; margin-bottom: 0.5rem;">音效音量: <span id="soundVolumeValue">70</span>%</label>
+                    <input type="range" id="soundVolume" min="0" max="100" value="70" style="width: 100%;">
+                </div>
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="display: block; margin-bottom: 0.5rem;">音乐音量: <span id="musicVolumeValue">50</span>%</label>
+                    <input type="range" id="musicVolume" min="0" max="100" value="50" style="width: 100%;">
+                </div>
+                <button class="btn btn-danger" id="clearDataBtn">清除所有数据</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/common.js"></script>
+    <script src="js/audio-manager.js"></script>
+    <script src="js/leaderboard.js"></script>
+    <script>
+        // 游戏列表配置
+        const games = [
+            { id: 'snake', name: '贪吃蛇', icon: '🐍', description: '控制蛇吃食物变长，避免撞墙或自己' },
+            { id: 'tetris', name: '俄罗斯方块', icon: '🧩', description: '旋转下落方块，填满一行消除' },
+            { id: 'tictactoe', name: '井字棋', icon: '⭕', description: '两人轮流下棋，先连成一线获胜' },
+            { id: 'breakout', name: '打砖块', icon: '🎯', description: '移动挡板反弹球，打碎所有砖块' },
+            { id: 'game2048', name: '2048', icon: '🔢', description: '滑动合并相同数字，直到得到2048' },
+            { id: 'flappybird', name: 'Flappy Bird', icon: '🐦', description: '点击让小鸟飞起，避开管道' },
+            { id: 'numberguess', name: '猜数字', icon: '🔍', description: '猜1-100之间的数，提示高低' },
+            { id: 'memorymatch', name: '记忆翻牌', icon: '🎴', description: '翻开卡片找相同图案，限时匹配' },
+            { id: 'pacman', name: '吃豆人', icon: '👾', description: '控制角色吃点，避开敌人' },
+            { id: 'pong', name: '弹球', icon: '🏓', description: '两人或人机对打，用挡板回球' },
+            { id: 'minesweeper', name: '扫雷', icon: '💣', description: '点击格子，避开地雷，标记可疑区' },
+            { id: 'jumpgame', name: '跳一跳', icon: '🦘', description: '点击蓄力跳到下一个平台' },
+            { id: 'mazerunner', name: '迷宫', icon: '🌀', description: '用方向键走出迷宫' },
+            { id: 'whackamole', name: '打地鼠', icon: '🐹', description: '地鼠随机出现，点击得分' },
+            { id: 'racer', name: '赛车', icon: '🏎️', description: '控制小车避开障碍或收集金币' },
+            { id: 'spaceshooter', name: '太空射击', icon: '🚀', description: '控制飞船射击敌人' },
+            { id: 'fruitcatcher', name: '接水果', icon: '🍎', description: '移动篮子接下落水果' },
+            { id: 'slidingpuzzle', name: '拼图游戏', icon: '🧩', description: '拖动方块还原图片' },
+            { id: 'watersort', name: '倒水谜题', icon: '🧪', description: '将同色液体倒入同一试管' },
+            { id: 'rhythmtap', name: '节奏点击', icon: '🎵', description: '跟随节拍点击出现的圆圈' }
+        ];
+
+        // 初始化页面
+        function initHomePage() {
+            renderGames();
+            updateStats();
+            setupEventListeners();
+            updateAudioControls();
+            
+            // 播放主页背景音乐
+            if (audioManager && audioManager.isMusicEnabled()) {
+                audioManager.playMusic('bgm-main', true);
+            }
+        }
+
+        // 渲染游戏列表
+        function renderGames() {
+            const grid = document.getElementById('gamesGrid');
+            grid.innerHTML = games.map(game => {
+                const highScore = LocalStorageManager.getHighScore(game.id);
+                return `
+                    <div class="game-card" data-game-id="${game.id}">
+                        <div class="game-card-content">
+                            <div class="game-card-icon">${game.icon}</div>
+                            <div class="game-card-title">${game.name}</div>
+                            <div class="game-card-description">${game.description}</div>
+                            <div class="game-card-score">最高分: ${Utils.formatNumber(highScore)}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // 添加点击事件
+            document.querySelectorAll('.game-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const gameId = this.dataset.gameId;
+                    audioManager.playSound('click');
+                    GameNavigator.navigateToGame(gameId);
+                });
+            });
+        }
+
+        // 更新统计信息
+        function updateStats() {
+            const allScores = leaderboardManager.getAllScores();
+            const totalScore = Object.values(allScores).reduce((sum, score) => sum + score, 0);
+            const playedGames = Object.values(allScores).filter(score => score > 0).length;
+
+            document.getElementById('totalScore').textContent = Utils.formatNumber(totalScore);
+            document.getElementById('playedGames').textContent = playedGames;
+        }
+
+        // 设置事件监听
+        function setupEventListeners() {
+            // 音效切换
+            document.getElementById('soundToggle').addEventListener('click', () => {
+                const enabled = audioManager.toggleSound();
+                updateAudioControls();
+                audioManager.playSound('click');
+            });
+
+            // 音乐切换
+            document.getElementById('musicToggle').addEventListener('click', () => {
+                const enabled = audioManager.toggleMusic();
+                updateAudioControls();
+                if (enabled) {
+                    audioManager.playMusic('bgm-main', true);
+                }
+            });
+
+            // 音量控制
+            document.getElementById('soundVolume').addEventListener('input', (e) => {
+                const volume = e.target.value / 100;
+                audioManager.setSoundVolume(volume);
+                document.getElementById('soundVolumeValue').textContent = e.target.value;
+            });
+
+            document.getElementById('musicVolume').addEventListener('input', (e) => {
+                const volume = e.target.value / 100;
+                audioManager.setMusicVolume(volume);
+                document.getElementById('musicVolumeValue').textContent = e.target.value;
+            });
+
+            // 排行榜
+            document.getElementById('leaderboardBtn').addEventListener('click', () => {
+                showLeaderboard();
+            });
+
+            document.getElementById('closeLeaderboard').addEventListener('click', () => {
+                document.getElementById('leaderboardModal').classList.remove('active');
+            });
+
+            // 设置
+            document.getElementById('settingsBtn').addEventListener('click', () => {
+                showSettings();
+            });
+
+            document.getElementById('closeSettings').addEventListener('click', () => {
+                document.getElementById('settingsModal').classList.remove('active');
+            });
+
+            // 清除数据
+            document.getElementById('clearDataBtn').addEventListener('click', () => {
+                if (confirm('确定要清除所有游戏数据吗？此操作不可恢复！')) {
+                    LocalStorageManager.clearAll();
+                    leaderboardManager.clearAllLeaderboards();
+                    renderGames();
+                    updateStats();
+                    alert('数据已清除');
+                }
+            });
+
+            // 点击模态框外部关闭
+            document.getElementById('leaderboardModal').addEventListener('click', (e) => {
+                if (e.target.id === 'leaderboardModal') {
+                    e.target.classList.remove('active');
+                }
+            });
+
+            document.getElementById('settingsModal').addEventListener('click', (e) => {
+                if (e.target.id === 'settingsModal') {
+                    e.target.classList.remove('active');
+                }
+            });
+        }
+
+        // 更新音频控制显示
+        function updateAudioControls() {
+            const soundEnabled = audioManager.isSoundEnabled();
+            const musicEnabled = audioManager.isMusicEnabled();
+            
+            document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
+            document.getElementById('soundText').textContent = `音效: ${soundEnabled ? '开' : '关'}`;
+            document.getElementById('musicIcon').textContent = musicEnabled ? '🎵' : '🔇';
+            document.getElementById('musicText').textContent = `音乐: ${musicEnabled ? '开' : '关'}`;
+
+            // 更新设置模态框中的音量值
+            const settings = LocalStorageManager.getSettings();
+            document.getElementById('soundVolume').value = (settings.soundVolume * 100) || 70;
+            document.getElementById('musicVolume').value = (settings.musicVolume * 100) || 50;
+            document.getElementById('soundVolumeValue').textContent = Math.round((settings.soundVolume * 100) || 70);
+            document.getElementById('musicVolumeValue').textContent = Math.round((settings.musicVolume * 100) || 50);
+        }
+
+        // 显示排行榜
+        function showLeaderboard() {
+            const content = document.getElementById('leaderboardContent');
+            let html = '';
+
+            games.forEach(game => {
+                const topScores = leaderboardManager.getTopScores(game.id, 5);
+                html += `
+                    <div style="margin-bottom: 2rem;">
+                        <h3 style="margin-bottom: 1rem; color: var(--text-primary);">${game.icon} ${game.name}</h3>
+                        ${topScores.length > 0 ? `
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <thead>
+                                    <tr style="border-bottom: 1px solid var(--border-color);">
+                                        <th style="padding: 0.5rem; text-align: left; color: var(--text-secondary);">排名</th>
+                                        <th style="padding: 0.5rem; text-align: left; color: var(--text-secondary);">玩家</th>
+                                        <th style="padding: 0.5rem; text-align: right; color: var(--text-secondary);">分数</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${topScores.map((record, index) => `
+                                        <tr style="border-bottom: 1px solid var(--border-color);">
+                                            <td style="padding: 0.5rem;">${index + 1}</td>
+                                            <td style="padding: 0.5rem;">${record.playerName}</td>
+                                            <td style="padding: 0.5rem; text-align: right; color: var(--secondary-color); font-weight: bold;">${Utils.formatNumber(record.score)}</td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        ` : '<p style="color: var(--text-secondary);">暂无记录</p>'}
+                    </div>
+                `;
+            });
+
+            content.innerHTML = html;
+            document.getElementById('leaderboardModal').classList.add('active');
+        }
+
+        // 显示设置
+        function showSettings() {
+            document.getElementById('settingsModal').classList.add('active');
+        }
+
+        // 页面加载完成后初始化
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initHomePage);
+        } else {
+            initHomePage();
+        }
+    </script>
+</body>
+</html>
+

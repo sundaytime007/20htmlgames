@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>打地鼠 - 游戏中心</title>
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/games.css">
+    <style>
+        .mole-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .mole-hole {
+            aspect-ratio: 1;
+            background: #5a3e2b;
+            border-radius: 50%;
+            position: relative;
+            cursor: pointer;
+            overflow: hidden;
+            border: 4px solid #3d2817;
+        }
+        .mole {
+            width: 100%;
+            height: 100%;
+            background: #8b4513;
+            border-radius: 50%;
+            position: absolute;
+            bottom: -100%;
+            transition: bottom 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+        .mole.active {
+            bottom: 0;
+        }
+        .mole.hit {
+            animation: hitAnimation 0.3s ease;
+        }
+        @keyframes hitAnimation {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="../index.html" class="navbar-brand">← 返回首页</a>
+        <ul class="navbar-nav">
+            <li><a href="#" id="startBtn">▶️ 开始</a></li>
+            <li><a href="#" id="restartBtn">🔄 重新开始</a></li>
+        </ul>
+    </nav>
+
+    <div class="game-container">
+        <div class="game-header">
+            <h1 class="game-title">🐹 打地鼠</h1>
+            <div class="game-info">
+                <div class="info-item">
+                    <div class="info-label">分数</div>
+                    <div class="info-value" id="score">0</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">时间</div>
+                    <div class="info-value" id="timeLeft">30</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">最高分</div>
+                    <div class="info-value" id="highScore">0</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-canvas-container">
+            <div class="mole-grid" id="moleGrid"></div>
+        </div>
+
+        <div class="game-instructions">
+            <div class="instructions-title">游戏说明</div>
+            <ul class="instructions-list">
+                <li>地鼠会随机从洞里出现</li>
+                <li>快速点击地鼠获得分数</li>
+                <li>在30秒内尽可能多地打中地鼠</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="../js/common.js"></script>
+    <script src="../js/audio-manager.js"></script>
+    <script src="../js/leaderboard.js"></script>
+    <script src="../js/games/whackamole.js"></script>
+</body>
+</html>
+

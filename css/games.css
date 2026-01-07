@@ -1,0 +1,218 @@
+/**
+ * 游戏页面通用样式
+ */
+
+.game-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.game-title {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--text-primary);
+}
+
+.game-info {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.info-label {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+}
+
+.info-value {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--secondary-color);
+}
+
+.game-canvas-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 2rem;
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 1rem;
+    box-shadow: var(--shadow);
+}
+
+.game-canvas {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    background: #000;
+}
+
+.game-controls {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+}
+
+.game-instructions {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    border: 1px solid var(--border-color);
+}
+
+.instructions-title {
+    font-size: 1.125rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+}
+
+.instructions-list {
+    list-style: none;
+    padding: 0;
+}
+
+.instructions-list li {
+    padding: 0.5rem 0;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.instructions-list li:last-child {
+    border-bottom: none;
+}
+
+.instructions-list li::before {
+    content: '▶';
+    color: var(--primary-color);
+    margin-right: 0.5rem;
+}
+
+/* 触摸控制按钮（移动端） */
+.touch-controls {
+    display: none;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.touch-controls.active {
+    display: grid;
+}
+
+.touch-btn {
+    padding: 1.5rem;
+    background: var(--card-bg);
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    font-size: 1.5rem;
+    color: var(--text-primary);
+    cursor: pointer;
+    user-select: none;
+    touch-action: manipulation;
+    transition: all 0.2s ease;
+}
+
+.touch-btn:active {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    transform: scale(0.95);
+}
+
+.touch-btn.direction-up { grid-column: 2; }
+.touch-btn.direction-left { grid-column: 1; grid-row: 2; }
+.touch-btn.direction-down { grid-column: 2; grid-row: 2; }
+.touch-btn.direction-right { grid-column: 3; grid-row: 2; }
+
+/* 游戏状态提示 */
+.game-status {
+    text-align: center;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    font-weight: 500;
+}
+
+.game-status.success {
+    background: rgba(80, 200, 120, 0.2);
+    color: var(--secondary-color);
+    border: 1px solid var(--secondary-color);
+}
+
+.game-status.error {
+    background: rgba(231, 76, 60, 0.2);
+    color: var(--danger-color);
+    border: 1px solid var(--danger-color);
+}
+
+.game-status.info {
+    background: rgba(74, 144, 226, 0.2);
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+}
+
+/* 响应式调整 */
+@media (max-width: 767px) {
+    .game-container {
+        padding: 1rem;
+    }
+    
+    .game-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .game-info {
+        width: 100%;
+        justify-content: space-around;
+    }
+    
+    .game-canvas-container {
+        padding: 0.5rem;
+    }
+    
+    .touch-controls {
+        display: grid;
+    }
+}
+
+/* 游戏特定样式 */
+.score-display {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: var(--secondary-color);
+}
+
+.high-score-display {
+    font-size: 1rem;
+    color: var(--text-secondary);
+}
+
+.level-display {
+    font-size: 1.125rem;
+    color: var(--primary-color);
+    font-weight: 500;
+}
+
